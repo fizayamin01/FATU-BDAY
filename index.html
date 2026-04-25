@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Bestie 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  text-align:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  color:white;
+}
+
+/* screens */
+.screen{
+  position:absolute;
+  width:100%;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.hidden{display:none;}
+
+/* heading */
+h1{font-size:30px;}
+p{font-size:18px;}
+
+/* buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  margin:10px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+#yes{
+  background:#28a745;
+  color:white;
+}
+
+#no{
+  background:#dc3545;
+  color:white;
+  position:absolute;
+}
+
+/* gift */
+.gift{
+  font-size:120px;
+  cursor:pointer;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-15px);}
+}
+
+/* girl */
+.girl{
+  width:200px;
+  border-radius:20px;
+}
+
+/* letter */
+#letterPage{
+  background:#fff0f5;
+  color:#333;
+  min-height:100vh;
+  padding:30px;
+  font-family:Georgia, serif;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  max-width:700px;
+  margin:auto;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen">
+  <h1>HAPPY BIRTHDAY CUTIE 🥰</h1>
+  <p>Do you want to open your gift?</p>
+
+  <button id="yes" onclick="goGift()">YES 💖</button>
+  <button id="no" onclick="moveNo()">NO 😭</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="hidden screen">
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p>Tap the gift 🎀</p>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="hidden screen">
+  <img class="girl" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <h1>HAPPY BIRTHDAYYY 🎉💖</h1>
+  <p>There is something for you 👀✨</p>
+
+  <button onclick="openLetter()">Open 💌</button>
+</div>
+
+<!-- LETTER -->
+<div id="letterPage" class="hidden">
+  <div class="card">
+    <div id="typedText"></div>
+  </div>
+</div>
+
+<script>
+
+let scale=1;
+
+/* NO BUTTON GAME */
+function moveNo(){
+  let no=document.getElementById("no");
+  let yes=document.getElementById("yes");
+
+  scale+=0.4;
+  yes.style.transform="scale("+scale+")";
+
+  no.style.top=Math.random()*80+"vh";
+  no.style.left=Math.random()*80+"vw";
+}
+
+/* YES */
+function goGift(){
+  document.getElementById("s1").classList.add("hidden");
+  document.getElementById("s2").classList.remove("hidden");
+}
+
+/* GIFT */
+function openGift(){
+  document.getElementById("s2").classList.add("hidden");
+  document.getElementById("s3").classList.remove("hidden");
+
+  /* hearts */
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },200);
+}
+
+/* LETTER */
+function openLetter(){
+  document.getElementById("s3").classList.add("hidden");
+  document.getElementById("letterPage").classList.remove("hidden");
+
+  let text=`Happy Birthdayyyy Fatuu meri jaan ❤️✨🎉
+
+Aaj ka din mere liye bhi utna hi special hai jitna tumhare liye, kyunki iss duniya mein tum jesi best friend ka hona mere liye sabse badi blessing hai 🥹💖
+Main sach mein words mein explain nahi kar sakti ke tum meri life mein kitni important ho… tum sirf meri best friend nahi ho, tum meri family ho, meri happiness ho 🤍🌸
+
+Jab bhi main down hoti hoon, tum hamesha meri smile ban jati ho 😊💫
+Tumhari har choti si baat, tumhari hasi, tumhara support… sab kuch mere liye bohot precious hai 🫶💝
+
+Meri dua hai ke tumhari life hamesha khushiyon se bhari rahe, tumhe har wo cheez mile jo tum deserve karti ho 💕🌈
+Aur main hamesha tumhare sath rahun, har situation mein, har moment mein 🤝❤️
+
+I love you sooo muchhh Fatima 😭💗
+Once again, Happy Birthday Meri drama queen 🎂👑`;
+
+  let i=0;
+  let box=document.getElementById("typedText");
+  box.innerHTML="";
+
+  function type(){
+    if(i<text.length){
+      box.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,18);
+    }
+  }
+  type();
+}
+
+</script>
+
+</body>
+</html>
